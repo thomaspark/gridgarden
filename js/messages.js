@@ -437,6 +437,7 @@ var messages = {
   },
   flexboxFroggy: {
     'en': 'Want to learn more CSS? Play',
+    'es': '¿Quieres aprender más CSS? Juega',
     'bn': 'CSS flexbox শিখতে চান?তাহলে খেলুন',
     'hi': 'Want to learn CSS flexbox? खेलें',
     'ro': 'Vrei să înveți CSS flexbox? Joacă',
