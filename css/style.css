@@ -179,7 +179,7 @@ pre {
   font-family: 'Source Code Pro', monospace;
   font-size: 15px;
   line-height: 1.5;
-  color: #777;
+  color: #606060;
 }
 
 #css {
@@ -198,8 +198,8 @@ pre {
   left: 0;
   padding: 10px 6px;
   text-align: right;
-  background-color: #999;
-  color: #D5D5D5;
+  background-color: #d0d0d0;
+  color: #555;
 }
 
 #code {
