@@ -1337,7 +1337,7 @@ var levels = [
   {
     name: 'grid-template-rows 1',
     instructions: {
-      'en': '<p><code>grid-template-rows</code> works much the same as <code>grid-template-columns</code>.</p><p>Use <code>grid-template-rows</code> to water all but the top 50 pixels of your garden. Note that the water is set to fill only your 5th row, so you\'ll need to create 5 rows in total.</p>',
+      'en': '<p><code>grid-template-rows</code> works much the same as <code>grid-template-columns</code>.</p><p>Use <code>grid-template-rows</code> to water all but the top 50 pixels of your garden. The water fills only the fifth row. Make the first four rows add up to 50 pixels and let the fifth row fill the remaining space.</p>',
       'bn': '<p><code>grid-template-rows</code> <code>grid-template-columns</code> এর মত প্রায় একই কাজ করে।</p><p><code>grid-template-rows</code> ব্যবহার করে উপরের 50 pixel বাদ দিয়ে সম্পূর্ণ বাগানে পানি দিন। খেয়াল করুন শুধু ৫ম row কেই পানি দেওয়ার জন্য সেট করা হয়েছে, তাই আপনাকে মোট ৫টি row তৈরি করতে হবে।</p>',
       'hi': '<p><code>grid-template-rows</code> <code>grid-template-columns</code> के समान ही काम करता है।</p><p><code>grid का उपयोग करें। -टेम्पलेट-पंक्तियाँ</code> आपके बगीचे के शीर्ष 50 पिक्सेल को छोड़कर सभी को पानी देने के लिए। ध्यान दें कि पानी केवल आपकी 5वीं पंक्ति को भरने के लिए सेट है, इसलिए आपको कुल 5 पंक्तियाँ बनानी होंगी।</p>',
       'lt': '<p><code>grid-template-rows</code> veikia beveik taip pat kaip ir <code>grid-template-columns</code>.</p><p>Naudokite <code>grid-template-rows</code>, kad palaistyti visą sodą, išskyrus viršutinius 50 pikselių. Atkreipkite dėmesį, kad vanduo yra nustatytas užpildyti tik penktą eilutę, todėl jums reikės sukurti 5 eilutes iš viso.</p>',
@@ -1386,7 +1386,7 @@ var levels = [
       '#plants': 'grid-template-rows-50px-0-0-0-1fr',
       '#plants > :nth-child(1), #garden > :nth-child(1)': 'grid-area-5-1-6-6'
     },
-    style: {'grid-template-rows': '1fr 100px;'},
+    style: {'grid-template-rows': '50px 0 0 0 1fr'},
     before: "#garden {\n  display: grid;\n  grid-template-columns: 20% 20% 20% 20% 20%;\n",
     after: "}\n\n#water {\n  grid-column: 1 / 6;\n  grid-row: 5 / 6;\n}"
   },
