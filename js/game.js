@@ -1,4 +1,5 @@
 var game = {
+  advanceTimer: null,
   language: window.location.hash.substring(1) || 'en',
   level: parseInt(localStorage.level, 10) || 0,
   answers: (localStorage.answers && JSON.parse(localStorage.answers)) || {},
@@ -32,6 +33,8 @@ var game = {
 
   setHandlers: function() {
     $('#next').on('click', function() {
+      if (game.advanceTimer !== null) return;
+
       $('#code').focus();
 
       if ($(this).hasClass('disabled')) {
@@ -49,7 +52,7 @@ var game = {
       });
       $('.arrow, #next').addClass('disabled');
 
-      setTimeout(function() {
+      game.advanceTimer = setTimeout(function() {
         if (game.level >= levels.length - 1) {
           game.win();
         } else {
@@ -60,6 +63,10 @@ var game = {
 
     $('#code').on('keydown', function(e) {
       if (e.keyCode === 13) {
+        if (game.advanceTimer !== null) {
+          e.preventDefault();
+          return;
+        }
 
         if (e.ctrlKey || e.metaKey) {
           e.preventDefault();
@@ -209,6 +216,9 @@ var game = {
   },
 
   loadLevel: function(level) {
+    clearTimeout(game.advanceTimer);
+    game.advanceTimer = null;
+
     $('#editor').show();
     $('#share').hide();
     $('#plants, #garden').removeClass().attr('style', '').empty();
@@ -316,7 +326,9 @@ var game = {
     game.saveAnswer();
   },
   
-  check: function() {    
+  check: function() {
+    if (game.advanceTimer !== null) return;
+
     game.applyStyles();
 
     var level = levels[game.level];
